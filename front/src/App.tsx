@@ -74,15 +74,15 @@ function CartDrawer({ open, onClose, vehicles, cart, settings, onRemove, onConfi
         {items.length ? items.map(v => <article className="cart-item" key={v.id}>
           <img src={v.images[0] || FALLBACK_VEHICLE_IMAGE} alt={v.title} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_VEHICLE_IMAGE; }} />
           <div className="cart-item-info"><b>{v.title}</b><span>{v.year} · {v.version}</span><strong>{money(v.price)}</strong></div>
-          <button className="cart-remove" onClick={() => onRemove(v.id)} aria-label={`Quitar ${v.title}`}><Trash2 size={17}/></button>
-        </article>) : <div className="cart-empty"><ShoppingCart size={38}/><h3>Tu carrito está vacío</h3><p>Agregá vehículos del catálogo para continuar.</p></div>}
+          <button className="cart-remove" onClick={() => onRemove(v.id)} aria-label={`Quitar ${v.title}`}><Trash2 size={17} /></button>
+        </article>) : <div className="cart-empty"><ShoppingCart size={38} /><h3>Tu carrito está vacío</h3><p>Agregá vehículos del catálogo para continuar.</p></div>}
       </div>
       <div className="cart-summary">
         <div className="cart-total-line"><span>Subtotal ({items.length} {items.length === 1 ? "vehículo" : "vehículos"})</span><b>{money(subtotal)}</b></div>
         <div className="cart-total-line cart-deposit-line"><span>Seña por vehículo</span><b>{money(settings.minDeposit)}</b></div>
         <div className="cart-total-line cart-deposit-total"><span>Seña total ({items.length} × {money(settings.minDeposit)})</span><b>{money(depositTotal)}</b></div>
-        <small>El importe de la seña se calcula multiplicando el mínimo configurado por Giuliano por la cantidad de vehículos. No se realiza ningún cobro en esta demo.</small>
-        <button className="btn btn-dark btn-wide" disabled={!items.length} onClick={onConfirm}>Confirmar seña <ArrowRight size={16}/></button>
+        <small></small>
+        <button className="btn btn-dark btn-wide" disabled={!items.length} onClick={onConfirm}>Confirmar seña <ArrowRight size={16} /></button>
         <button className="btn btn-outline btn-wide" onClick={onClose}>Seguir comprando</button>
       </div>
     </aside>
@@ -96,7 +96,7 @@ function Catalog({ vehicles, cart, onAddToCart, onOpenCart }: { vehicles: Vehicl
   const filtered = useMemo(() => published.filter(v => (`${v.title} ${v.version}`.toLowerCase().includes(search.toLowerCase())) && (brand === "Todas" || v.brand === brand) && (fuel === "Todos" || v.fuel === fuel) && (trans === "Todas" || v.transmission === trans) && (!min || v.price >= Number(min)) && (!max || v.price <= Number(max))).sort((a, b) => sort === "priceAsc" ? a.price - b.price : sort === "priceDesc" ? b.price - a.price : sort === "year" ? b.year - a.year : 0), [published, search, brand, fuel, trans, min, max, sort]);
   return <Shell showCart cartCount={cart.length} onOpenCart={onOpenCart}><main className="catalog-wrap"><div className="catalog-heading"><div><div className="eyebrow">INVENTARIO SELECCIONADO</div><h1>Encontrá tu próximo <em>vehículo</em></h1><p>Explorá oportunidades y consultá directamente con nuestro equipo.</p></div><div className="catalog-heading-actions"><div className="stock-count"><strong>{filtered.length.toString().padStart(2, "0")}</strong><span>vehículos disponibles</span></div></div></div>
     <div className="catalog-toolbar"><label className="searchbox"><Search size={18} /><input placeholder="Buscar por marca o modelo..." value={search} onChange={e => setSearch(e.target.value)} /></label><button className="btn btn-outline filter-toggle" onClick={() => setFilters(!filters)}><SlidersHorizontal size={17} /> Filtros</button><label className="sort-control">Ordenar por <select value={sort} onChange={e => setSort(e.target.value)}><option value="recommended">Recomendados</option><option value="priceAsc">Menor precio</option><option value="priceDesc">Mayor precio</option><option value="year">Más nuevos</option></select></label></div>
-    <div className="catalog-layout"><aside className={`filters ${filters ? "filters-open" : ""}`}><div className="filter-head"><strong><Filter size={16} /> Filtrar vehículos</strong><button onClick={() => { setBrand("Todas"); setFuel("Todos"); setTrans("Todas"); setMin(""); setMax(""); setSearch(""); }}>Limpiar</button></div><label>Marca<select value={brand} onChange={e => setBrand(e.target.value)}>{brands.map(x => <option key={x}>{x}</option>)}</select></label><label>Precio desde<input type="number" placeholder="Mínimo" value={min} onChange={e => setMin(e.target.value)} /></label><label>Precio hasta<input type="number" placeholder="Máximo" value={max} onChange={e => setMax(e.target.value)} /></label><label>Combustible<select value={fuel} onChange={e => setFuel(e.target.value)}><option>Todos</option><option>Nafta</option><option>Diesel</option></select></label><label>Transmisión<select value={trans} onChange={e => setTrans(e.target.value)}><option>Todas</option><option>Manual</option><option>Automática</option></select></label><div className="filter-note">Los filtros se aplican sobre el inventario cargado en esta demostración.</div></aside><section className="results"><div className="results-meta"><span>Mostrando <b>{filtered.length}</b> de {published.length} vehículos</span><span>Precios de referencia · ARS</span></div>{filtered.length ? <div className="vehicle-grid">{filtered.map(v => <VehicleCard key={v.id} v={v} onAddToCart={onAddToCart} inCart={cart.includes(v.id)} />)}</div> : <div className="empty"><CarFront size={38} /><h3>No encontramos vehículos</h3><p>Probá modificar los filtros de búsqueda.</p></div>}</section></div></main></Shell>;
+    <div className="catalog-layout"><aside className={`filters ${filters ? "filters-open" : ""}`}><div className="filter-head"><strong><Filter size={16} /> Filtrar vehículos</strong><button onClick={() => { setBrand("Todas"); setFuel("Todos"); setTrans("Todas"); setMin(""); setMax(""); setSearch(""); }}>Limpiar</button></div><label>Marca<select value={brand} onChange={e => setBrand(e.target.value)}>{brands.map(x => <option key={x}>{x}</option>)}</select></label><label>Precio desde<input type="number" placeholder="Mínimo" value={min} onChange={e => setMin(e.target.value)} /></label><label>Precio hasta<input type="number" placeholder="Máximo" value={max} onChange={e => setMax(e.target.value)} /></label><label>Combustible<select value={fuel} onChange={e => setFuel(e.target.value)}><option>Todos</option><option>Nafta</option><option>Diesel</option></select></label><label>Transmisión<select value={trans} onChange={e => setTrans(e.target.value)}><option>Todas</option><option>Manual</option><option>Automática</option></select></label><div className="filter-note"></div></aside><section className="results"><div className="results-meta"><span>Mostrando <b>{filtered.length}</b> de {published.length} vehículos</span><span>Precios de referencia · ARS</span></div>{filtered.length ? <div className="vehicle-grid">{filtered.map(v => <VehicleCard key={v.id} v={v} onAddToCart={onAddToCart} inCart={cart.includes(v.id)} />)}</div> : <div className="empty"><CarFront size={38} /><h3>No encontramos vehículos</h3><p>Probá modificar los filtros de búsqueda.</p></div>}</section></div></main></Shell>;
 }
 function VehicleDetail({ vehicles, onLead, onReservation, settings, onAddToCart, cart, onOpenCart }: { vehicles: Vehicle[]; onLead: (lead: Lead) => void; onReservation: (reservation: Reservation) => void; settings: BusinessSettings; onAddToCart: (v: Vehicle) => void; cart: string[]; onOpenCart: () => void }) {
   const { id } = useParams(); const v = vehicles.find(x => x.id === id); const [active, setActive] = useState(0); const [show, setShow] = useState(false); const [showReservation, setShowReservation] = useState(false);
@@ -135,7 +135,7 @@ function ReservationModal({ vehicle, onClose, onSubmit, settings }: { vehicle: V
     toast.success("Solicitud de seña registrada. Quedó pendiente de aprobación.");
     onClose();
   }
-  return <div className="modal-backdrop" onClick={onClose}><form className="modal" onSubmit={submit} onClick={e => e.stopPropagation()}><button type="button" className="modal-close" onClick={onClose}><X /></button><div className="eyebrow">SOLICITUD DE SEÑA</div><h2>Señar vehículo</h2><p className="muted">{vehicle.title} · {vehicle.year}</p><div className="reservation-calculation"><div><span>Precio del vehículo</span><b>{money(vehicle.price)}</b></div></div><label>¿Con cuánto querés señar?<input type="number" min={settings.minDeposit} step="1000" value={amount} onChange={e => setAmount(e.target.value)} placeholder={`Mínimo ${money(settings.minDeposit)}`} required /></label><p className="reservation-minimum">La seña debe ser de al menos <strong>{money(settings.minDeposit)}</strong>.</p><div className="reservation-calculation"><div><span>Importe de la seña</span><strong>{money(Number.isFinite(depositAmount) ? depositAmount : 0)}</strong></div></div><button className="btn btn-dark btn-wide" type="submit">Enviar solicitud de seña</button><small>Esta es una demostración: no se realiza ningún cobro. Los datos personales se tomarán del registro de usuario cuando esa funcionalidad esté disponible. La solicitud queda pendiente de aprobación del administrador.</small></form></div>;
+  return <div className="modal-backdrop" onClick={onClose}><form className="modal" onSubmit={submit} onClick={e => e.stopPropagation()}><button type="button" className="modal-close" onClick={onClose}><X /></button><div className="eyebrow">SOLICITUD DE SEÑA</div><h2>Señar vehículo</h2><p className="muted">{vehicle.title} · {vehicle.year}</p><div className="reservation-calculation"><div><span>Precio del vehículo</span><b>{money(vehicle.price)}</b></div></div><label>¿Con cuánto querés señar?<input type="number" min={settings.minDeposit} step="1000" value={amount} onChange={e => setAmount(e.target.value)} placeholder={`Mínimo ${money(settings.minDeposit)}`} required /></label><p className="reservation-minimum">La seña debe ser de al menos <strong>{money(settings.minDeposit)}</strong>.</p><div className="reservation-calculation"><div><span>Importe de la seña</span><strong>{money(Number.isFinite(depositAmount) ? depositAmount : 0)}</strong></div></div><button className="btn btn-dark btn-wide" type="submit">Enviar solicitud de seña</button><small></small></form></div>;
 }
 
 function Admin({ vehicles, setVehicles, leads, reservations, setReservations, settings, setSettings }: { vehicles: Vehicle[]; setVehicles: (v: Vehicle[]) => void; leads: Lead[]; reservations: Reservation[]; setReservations: (r: Reservation[]) => void; settings: BusinessSettings; setSettings: (s: BusinessSettings) => void }) {
@@ -180,7 +180,6 @@ function Admin({ vehicles, setVehicles, leads, reservations, setReservations, se
           <div>
             <div className="eyebrow">ESPACIO DE GESTIÓN</div>
             <h1></h1>
-            <p>Administrá el inventario y seguí las consultas del marketplace.</p>
           </div>
           <button className="btn btn-dark" onClick={() => setEditing({ id: crypto.randomUUID(), title: "", brand: "", model: "", version: "", year: 2020, km: 0, price: 0, fuel: "Nafta", transmission: "Manual", color: "A definir", location: "Resistencia", description: "", status: "Disponible", published: false, images: [], createdAt: new Date().toISOString() })}>
             <Plus size={17} /> Nuevo vehículo
@@ -313,7 +312,7 @@ function Admin({ vehicles, setVehicles, leads, reservations, setReservations, se
                   </div>
                   <div className="reservation-values">
                     <div><span>Precio de venta</span><b>{money(r.vehiclePrice)}</b></div>
-                    <div><span>Comisión Giuliano ({r.commissionPercent ?? settings.commissionPercent}%)</span><b>{money(r.commissionAmount)}</b></div>
+                    <div><span>Comisión ({r.commissionPercent ?? settings.commissionPercent}%)</span><b>{money(r.commissionAmount)}</b></div>
                     <div><span>Fecha de referencia (alta del vehículo)</span><b>{new Date(r.vehicleCreatedAt || r.createdAt).toLocaleDateString("es-AR")}</b></div>
                   </div>
                 </div>
@@ -322,12 +321,11 @@ function Admin({ vehicles, setVehicles, leads, reservations, setReservations, se
               <div className="empty"><CircleDollarSign size={34} /><h3>Todavía no hay comisiones</h3><p>Las comisiones aparecerán acá cuando Giuliano apruebe una operación.</p></div>
             )}
           </div>
-                ) : tab === "settings" ? (
+        ) : tab === "settings" ? (
           <section className="settings-panel">
             <div className="settings-panel-heading">
               <div className="eyebrow">AJUSTES DEL NEGOCIO</div>
-              <h2>Configuración de señas</h2>
-              <p>Definí el importe mínimo que puede ingresar un comprador y el porcentaje de comisión de Giuliano.</p>
+              <h2>Configuración de señas y comisiones</h2>
             </div>
             <form className="settings-form" onSubmit={e => {
               e.preventDefault();
